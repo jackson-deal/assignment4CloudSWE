@@ -5,7 +5,7 @@ var uploadForm = document.getElementById("uploadForm");
 var imageInput = document.getElementById("imageInput");
 var classifyButton = document.getElementById("classifyButton");
 var preview = document.getElementById("preview");
-var status = document.getElementById("status");
+var statusLine = document.getElementById("status");
 var answer = document.getElementById("answer");
 
 function showPreview()
@@ -34,32 +34,32 @@ function sendImage(event)
 
     if (!file)
     {
-        status.textContent = "Please choose a file first.";
+        statusLine.textContent = "Please choose a file first.";
         return;
     }
 
     if (ALLOWED_TYPES.indexOf(file.type) === -1)
     {
-        status.textContent = "That file type is not supported. Use JPEG, PNG, BMP or WEBP.";
+        statusLine.textContent = "That file type is not supported. Use JPEG, PNG, BMP or WEBP.";
         return;
     }
 
     if (file.size > MAX_BYTES)
     {
-        status.textContent = "That image is larger than 6 MB.";
+        statusLine.textContent = "That image is larger than 6 MB.";
         return;
     }
 
     if (file.size === 0)
     {
-        status.textContent = "That file is empty.";
+        statusLine.textContent = "That file is empty.";
         return;
     }
 
     var data = new FormData();
     data.append("image", file);
 
-    status.textContent = "Classifying...";
+    statusLine.textContent = "Classifying...";
     classifyButton.disabled = true;
 
     fetch("/predict", { method: "POST", body: data })
@@ -73,17 +73,17 @@ function sendImage(event)
 
             if (result.error)
             {
-                status.textContent = result.error;
+                statusLine.textContent = result.error;
                 return;
             }
 
-            status.textContent = "Done.";
+            statusLine.textContent = "Done.";
             answer.textContent = "This is a " + result.label + " (" + result.confidence + "% confident)";
         })
         .catch(function (error)
         {
             classifyButton.disabled = false;
-            status.textContent = "Could not reach the server.";
+            statusLine.textContent = "Could not reach the server.";
             console.log(error);
         });
 }
