@@ -1,0 +1,118 @@
+body
+{
+  font-family: "Times New Roman", Times, serif;
+  background-color: #ffffff;
+  color: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+header
+{
+  border-bottom: 2px solid #000000;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1
+{
+  margin: 0;
+}
+
+main
+{
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card
+{
+  border: 1px solid #000000;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.card h2
+{
+  margin-top: 0;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 6px;
+}
+
+.hint
+{
+  font-size: 14px;
+  color: #555555;
+}
+
+form
+{
+  display: flex;
+  flex-direction: column;
+}
+
+label
+{
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input
+{
+  padding: 6px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  border: 1px solid #999999;
+}
+
+button
+{
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 6px 14px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+button:hover
+{
+  background-color: #eeeeee;
+}
+
+button:disabled
+{
+  color: #999999;
+  border-color: #cccccc;
+  cursor: not-allowed;
+}
+
+#preview
+{
+  margin-top: 16px;
+}
+
+#preview img
+{
+  max-width: 100%;
+  max-height: 300px;
+  border: 1px solid #999999;
+}
+
+#status
+{
+  font-size: 15px;
+  color: #555555;
+}
+
+#answer
+{
+  font-size: 20px;
+  font-weight: bold;
+}
